@@ -39,7 +39,9 @@ const t = (key, ...args) => textus.l10n.t(key, ...args);
 
 const slash = (path) => String(path).replace(/\\/g, "/");
 const trim = (path) => String(path).replace(/[\\/]+$/, "");
-const nameOf = (rel) => String(rel).split("/").pop().replace(/\.md$/i, "");
+/** The file name a note's relative path ends with, extension and all: the
+ *  day's list shows it, so two notes that differ only in it stay distinct. */
+const nameOf = (rel) => String(rel).split("/").pop();
 const windows = (root) => /^[A-Za-z]:/.test(root) || (root.includes("\\") && !root.includes("/"));
 
 /** Absolute path of a folder-relative one. */
